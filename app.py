@@ -61,11 +61,18 @@ def api_post(endpoint, data):
         return None
 
 
+@st.cache_data(ttl=60)
+def get_backend_health():
+    return api_get("/health")
+
+@st.cache_data(ttl=60)
+def get_call_performance():
+    return api_get("/call-performance")
 # -----------------------------------
 # BACKEND STATUS
 # -----------------------------------
 
-health = api_get("/health")
+health = get_backend_health()
 
 if health:
     st.sidebar.success("Backend Connected")
@@ -105,7 +112,7 @@ if page == "Dashboard":
 
     st.divider()
 
-    analytics = api_get("/call-performance")
+    analytics = get_call_performance()
 
     if analytics:
 
@@ -448,7 +455,7 @@ elif page == "Analytics":
 
     st.divider()
 
-    analytics = api_get("/call-performance")
+    analytics = get_call_performance()
 
     if analytics:
 
